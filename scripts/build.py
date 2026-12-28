@@ -16,6 +16,12 @@ MODULES=("__init__.py","__main__.py","safefs.py","policy.py","manifests.py","inv
 def artifact_bytes():
     buffer=io.BytesIO()
     sources={"__main__.py":b"from handoff_inventory.cli import main\nraise SystemExit(main())\n"}
+    license_path=ROOT/"LICENSE"
+    if not license_path.is_file() or license_path.is_symlink():
+        raise ValueError("Missing or linked LICENSE.")
+    # The standalone executable includes the complete copyright/permission
+    # notice, even when distributed without the repository.
+    sources["LICENSE"]=license_path.read_text(encoding="utf-8").encode("utf-8")
     for module in MODULES:
         path=ROOT/"src"/"handoff_inventory"/module
         if not path.is_file() or path.is_symlink():

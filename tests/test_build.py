@@ -26,8 +26,8 @@ class BuildTests(unittest.TestCase):
                "handoff_inventory/inventory.py","handoff_inventory/compare.py",
                "handoff_inventory/render.py","handoff_inventory/cli.py"}
         with zipfile.ZipFile(ARTIFACT) as archive:
-            self.assertEqual(set(archive.namelist()),names)
-            self.assertEqual(len(archive.namelist()),len(names))
+            self.assertEqual(set(archive.namelist()),names | {"LICENSE"})
+            self.assertEqual(len(archive.namelist()),len(names)+1)
             self.assertTrue(all(info.date_time==(1980,1,1,0,0,0) for info in archive.infolist()))
             self.assertIsNone(archive.testzip())
             for name in names:
@@ -42,6 +42,11 @@ class BuildTests(unittest.TestCase):
                 for node in ast.walk(code):
                     if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute):
                         self.assertNotIn(node.func.attr,{"system","popen","spawnl","spawnlp","spawnv","spawnvp"},name)
+
+    def test_standalone_zipapp_contains_complete_mit_notice(self):
+        with zipfile.ZipFile(ARTIFACT) as archive:
+            self.assertEqual(archive.read("LICENSE"),
+                             (ROOT/"LICENSE").read_text(encoding="utf-8").encode("utf-8"))
 
     def test_real_zipapp_entry_point_synthetic_fixture(self):
         result=subprocess.run([sys.executable,str(ARTIFACT),"scan",str(ROOT/"fixtures"/"demo"),"--format","json"],

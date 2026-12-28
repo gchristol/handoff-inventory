@@ -92,7 +92,7 @@ Compared with tools such as [Repomix](https://github.com/yamadashy/repomix) and 
 ## Verification and development
 
 - Python 3.11+ stdlib runtime; no third-party packages.
-- The release archive contains only the explicit runtime modules, with fixed ZIP timestamps and deterministic ordering.
+- The release archive contains only the explicit runtime modules and the full MIT LICENSE notice, with fixed ZIP timestamps and deterministic ordering.
 
     python3 scripts/build.py
     python3 scripts/build.py --check
