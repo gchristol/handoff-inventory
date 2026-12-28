@@ -1,0 +1,22 @@
+# Security and privacy
+
+Handoff Inventory is a local metadata inventory utility, not a sandbox, anonymizer, secret detector or backup tool. Inspect the exact output before passing it to an AI or any other recipient.
+
+## Threat model and data flow
+
+- Only an explicitly supplied local directory (scan) or two explicitly supplied version-1 JSON files (diff) are accepted. The CLI has no API, telemetry, subprocess, network or automatic-write feature. Filesystem metadata is observed, and only the root package.json and pyproject.toml are read into memory (bounded to 256 KiB per file); their output is a typed allowlist. In diff mode only selected regular JSON files are read up to 4 MiB; arbitrary incoming fields are never re-emitted.
+- Script values, manifest descriptions/configuration, URLs, local paths, package install directives, Dockerfile/compose/README/lockfile contents, arbitrary source files, Git config/history/status, environment values and credentials are not included. The application does not execute commands or evaluate data from these files.
+- Relative conventional names are preserved; custom names are positional aliases by default. Explicit show-paths disclosure exposes only restricted filename shapes and still skips suspicious names. Counts-only also omits all manifest identifiers/version details. Root absolute path and basename are never exported. Identifiers are conservative shapes plus heuristic filtering; even syntactically valid package names and versions may contain confidential information. There is no guarantee of anonymity or detection of arbitrary secrets.
+- Hidden/vendor/generated/cache entries, sensitive-looking filename patterns/extensions, symlinks/reparse points, hardlinks, nonregular files and cross-device entries are omitted. The directory walk is deterministic and bounded by independent global and per-directory caps. A directory exceeding its cap is omitted whole.
+- On POSIX, the explicit root's path components and descendant directories are opened relative to an already open directory descriptor with O_DIRECTORY and O_NOFOLLOW. Manifest opens use O_NOFOLLOW/O_NONBLOCK and require a matching single-link regular inode before reading bounded bytes. Metadata is checked again after reading.
+- On Windows, UNC/device/drive-relative paths and nonlocal drive types are refused. The app checks each component for reparse points, opens the final component using OPEN_REPARSE_POINT and holds validated directory handles without FILE_SHARE_DELETE during traversal. Files opened for reading deny write/delete sharing, check final reparse/type/link attributes and compare stat identity/size before reading. Unsupported/changed objects fail closed. It intentionally does not claim an OS-level containment guarantee against hostile concurrent reparse mutation or complex filesystem drivers. Use a stable directory.
+- Root paths with parent traversal and whole filesystem/drive roots are refused. Choose a physical path without symlink ancestors (some operating systems alias directories such as /var or /tmp; use a local physical copy). Underlying filesystem access to mounted network filesystems is outside the application's control: the application makes no network API calls, but users should supply local directories. Cross-device descendants are skipped; bind mounts/same-device mount aliases are not universally provable.
+- No command or project status is inferred from file presence. The report says observed facts only, not installed dependencies, readiness, trust, progress, credentials or permission to act.
+
+## Output risks
+
+JSON/Markdown remain potentially confidential and untrusted historical/structural data. Markdown paths and manifest fields are printed as literal indented text, not active markup. The receiving AI or renderer is outside this project's control. Do not confuse a safe-shaped name or a masked alias with a security assurance. Do not rely on alias paths for file identity or use diff to infer source changes. The shell and any output file, backups, logs or downstream sharing are the user's responsibility.
+
+## Vulnerability reporting
+
+Please provide only a minimal **synthetic** reproduction. Never post real repository content, file paths, credentials, private dependency URLs, environment files or organization metadata. Use the repository's private vulnerability reporting option if enabled; otherwise ask for a private channel in a minimal issue. No external security audit is claimed.

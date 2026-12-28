@@ -1,0 +1,10 @@
+{
+  "name": "fictional-weather-station",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "echo SYNTHETIC-SCRIPT-VALUE-NOT-IN-INVENTORY",
+    "test": "echo this is a synthetic fixture"
+  },
+  "dependencies": {"react": "^19.0.0"},
+  "devDependencies": {"typescript": "~5.9.0"}
+}

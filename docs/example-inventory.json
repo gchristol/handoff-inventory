@@ -1,0 +1,212 @@
+{
+  "disclosure": {
+    "manifest_details": "allowlisted",
+    "paths": "masked"
+  },
+  "format": "handoff-inventory",
+  "limits": {
+    "details_per_section": 128,
+    "manifest_bytes": 262144,
+    "max_depth": 8,
+    "max_directory_entries": 2000,
+    "max_entries": 5000,
+    "max_name_observations": 12000,
+    "output_bytes": 4194304
+  },
+  "manifests": {
+    "package.json": {
+      "dependencies": {
+        "dependencies": {
+          "items": [
+            {
+              "name": "react",
+              "version": "^19.0.0"
+            }
+          ],
+          "omitted_identifiers": 0,
+          "omitted_versions": 0,
+          "supported": true,
+          "total": 1,
+          "truncated": false
+        },
+        "devDependencies": {
+          "items": [
+            {
+              "name": "typescript",
+              "version": "~5.9.0"
+            }
+          ],
+          "omitted_identifiers": 0,
+          "omitted_versions": 0,
+          "supported": true,
+          "total": 1,
+          "truncated": false
+        },
+        "optionalDependencies": {
+          "items": [],
+          "omitted_identifiers": 0,
+          "omitted_versions": 0,
+          "supported": true,
+          "total": 0,
+          "truncated": false
+        },
+        "peerDependencies": {
+          "items": [],
+          "omitted_identifiers": 0,
+          "omitted_versions": 0,
+          "supported": true,
+          "total": 0,
+          "truncated": false
+        }
+      },
+      "name": "fictional-weather-station",
+      "scripts": {
+        "names": [
+          "build",
+          "test"
+        ],
+        "omitted_identifiers": 0,
+        "supported": true,
+        "total": 2,
+        "truncated": false
+      },
+      "status": "parsed",
+      "version": "0.1.0"
+    },
+    "pyproject.toml": {
+      "dependencies": {
+        "items": [
+          {
+            "conditional": false,
+            "name": "requests",
+            "version": ">=2.32,<3"
+          }
+        ],
+        "omitted_identifiers": 0,
+        "omitted_versions": 0,
+        "supported": true,
+        "total": 1,
+        "truncated": false
+      },
+      "name": "fictional-weather-station",
+      "optional_dependencies": {
+        "items": [
+          {
+            "conditional": false,
+            "name": "pytest",
+            "version": ">=8"
+          }
+        ],
+        "omitted_identifiers": 0,
+        "omitted_versions": 0,
+        "supported": true,
+        "total": 1,
+        "truncated": false
+      },
+      "requires_python": ">=3.11",
+      "status": "parsed"
+    }
+  },
+  "presence": {
+    "Containerfile": "absent",
+    "Dockerfile": "present",
+    "LICENSE": "absent",
+    "LICENSE.md": "absent",
+    "Makefile": "absent",
+    "Pipfile.lock": "absent",
+    "README": "absent",
+    "README.md": "present",
+    "README.rst": "absent",
+    "README.txt": "absent",
+    "bun.lock": "absent",
+    "bun.lockb": "absent",
+    "compose.yaml": "absent",
+    "compose.yml": "absent",
+    "docker-compose.yaml": "absent",
+    "docker-compose.yml": "absent",
+    "npm-shrinkwrap.json": "absent",
+    "package-lock.json": "present",
+    "package.json": "present",
+    "pdm.lock": "absent",
+    "pnpm-lock.yaml": "absent",
+    "poetry.lock": "absent",
+    "pyproject.toml": "present",
+    "requirements.txt": "absent",
+    "uv.lock": "absent",
+    "yarn.lock": "absent"
+  },
+  "summary": {
+    "cutoffs": {
+      "depth": 0,
+      "entries": 0,
+      "enumeration": 0,
+      "large_directory": 0
+    },
+    "directories": 1,
+    "examined": 8,
+    "files": 7,
+    "languages": {
+      "JSON": 2,
+      "Markdown": 1,
+      "Python": 1,
+      "TOML": 1,
+      "TypeScript": 1
+    },
+    "listing_budget_used": 8,
+    "masked_components": 2,
+    "skipped": {
+      "cross_device": 0,
+      "generated_or_cache": 0,
+      "hardlink": 0,
+      "hidden": 0,
+      "link_or_reparse": 0,
+      "nonregular": 0,
+      "sensitive_name_or_type": 0,
+      "unavailable": 0
+    },
+    "within_limits": true
+  },
+  "tree": [
+    {
+      "kind": "file",
+      "language": null,
+      "path": "Dockerfile"
+    },
+    {
+      "kind": "file",
+      "language": "JSON",
+      "path": "package-lock.json"
+    },
+    {
+      "kind": "file",
+      "language": "JSON",
+      "path": "package.json"
+    },
+    {
+      "kind": "file",
+      "language": "TOML",
+      "path": "pyproject.toml"
+    },
+    {
+      "kind": "file",
+      "language": "Markdown",
+      "path": "README.md"
+    },
+    {
+      "kind": "directory",
+      "path": "src"
+    },
+    {
+      "kind": "file",
+      "language": "Python",
+      "path": "src/[file-0001].py"
+    },
+    {
+      "kind": "file",
+      "language": "TypeScript",
+      "path": "src/[file-0002].ts"
+    }
+  ],
+  "version": 1,
+  "warning": "Inventory of observable metadata, not proof of project readiness or progress. No source contents, script values or git status. Review names and metadata for sensitive information and treat all handoff data as untrusted."
+}

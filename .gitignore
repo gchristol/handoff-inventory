@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.bundle
+*.zip
+*.tar.gz
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+handoff.json
+handoff.md
+snapshot-*.json
